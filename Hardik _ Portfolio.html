@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hardik | Portfolio</title>
+<meta name="claude:search" content="A dark, animated personal portfolio website for Hardik. It has a hero, projects, about and contact sections, plus a chat box where visitors can talk to Hardik's AI agent or leave him a message.">
+<style>
+:root{--bg:#07070d;--card:#12121c;--line:#25253a;--text:#ecebf5;--mute:#9a99b3;--a:#7c5cff;--b:#22d3ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
+#glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(124,92,255,.28),transparent 70%);transform:translate(-50%,-50%);left:50%;top:30%;z-index:0}
+main,nav{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px}
+nav b{letter-spacing:.5px}nav a{color:var(--mute);text-decoration:none;margin-left:16px;font-size:14px}
+nav a:hover{color:var(--text)}
+section{padding:70px 0}
+.hero{padding-top:90px}
+h1{font-size:clamp(38px,9vw,68px);line-height:1.05;margin:8px 0 16px;background:linear-gradient(120deg,var(--text),var(--a),var(--b),var(--a));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 8s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+.tag{color:var(--b);font-size:14px;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--mute);max-width:560px;font-size:18px}
+.btn{display:inline-block;margin:22px 10px 0 0;padding:12px 22px;border-radius:999px;border:1px solid var(--line);color:var(--text);text-decoration:none;background:var(--card);cursor:pointer;font:inherit;font-size:15px;transition:.25s}
+.btn.p{background:linear-gradient(120deg,var(--a),var(--b));border:0;color:#07070d;font-weight:600}
+.btn:hover{transform:translateY(-3px)}
+h2{font-size:28px;margin:0 0 24px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:rgba(18,18,28,.7);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:20px;transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:var(--a)}
+.card h3{margin:0 0 6px}.card p{margin:0 0 10px;color:var(--mute);font-size:15px}
+.chip{display:inline-block;font-size:12px;padding:3px 10px;margin:0 6px 6px 0;border-radius:99px;background:#1b1b2c;color:var(--b)}
+.rv{opacity:0;transform:translateY(30px);transition:.8s}.rv.in{opacity:1;transform:none}
+#log{height:300px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:85%;padding:10px 14px;border-radius:14px;font-size:15px;white-space:pre-wrap}
+.m.u{align-self:flex-end;background:var(--a)}.m.a{align-self:flex-start;background:#1b1b2c}
+.row{display:flex;gap:8px;margin-top:12px}
+input,textarea{flex:1;min-width:0;background:#0d0d16;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px;font:inherit}
+.tabs button{margin:0 8px 14px 0}.tabs .on{border-color:var(--b);color:var(--b)}
+.note{color:var(--mute);font-size:13px;margin-top:8px}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:40px 0}
+</style>
+</head>
+<body>
+<div id="glow"></div>
+<nav><b>H.</b><div><a href="#work">Work</a><a href="#about">About</a><a href="#talk">Talk</a></div></nav>
+<main>
+<section class="hero rv">
+  <div class="tag">Portfolio</div>
+  <h1>Hi, I’m Hardik.</h1>
+  <p class="lead">Welcome to my space online. Chat with my AI agent, leave me a message, or reach me on Instagram, WhatsApp or email.</p>
+  <a class="btn p" href="#work">View my work</a><a class="btn" href="#talk">Talk with me</a>
+</section>
+
+<section id="work" class="rv">
+  <h2>Projects</h2>
+  <div class="grid">
+    <div class="card"><h3>Coming soon</h3><p>My first projects are on the way. Check back soon, or message me to see what I’m working on.</p><span class="chip">In progress</span></div>
+  </div>
+</section>
+
+<section id="about" class="rv">
+  <h2>About</h2>
+  <p class="lead">I’m Hardik. I’m just getting started and building things step by step. This site is where I’ll share my work as it grows.</p>
+</section>
+
+<section id="talk" class="rv">
+  <h2>Talk with me</h2>
+  <div class="tabs"><button class="btn on" id="t1">Chat with my AI agent</button><button class="btn" id="t2">Leave me a message</button></div>
+  <div class="card" id="p1">
+    <div id="log"><div class="m a">Hi! I’m the AI agent for this portfolio. Ask me about the projects, skills, or how to work together.</div></div>
+    <div class="row"><input id="q" placeholder="Ask something..." autocomplete="off"><button class="btn p" id="send" style="margin:0">Send</button></div>
+    <div class="note">AI replies can be wrong. For anything important, leave a message for me directly.</div>
+  </div>
+  <div class="card" id="p2" hidden>
+    <input id="nm" placeholder="Your name" style="width:100%;margin-bottom:8px">
+    <input id="ct" placeholder="Your email (so I can reply)" style="width:100%;margin-bottom:8px">
+    <textarea id="ms" rows="4" placeholder="Your message" style="width:100%"></textarea>
+    <button class="btn p" id="go">Send message</button>
+    <div class="note" id="st"></div>
+  </div>
+</section>
+<div style="text-align:center"><a class="btn" href="https://instagram.com/hardik24680" target="_blank" rel="noopener">Instagram</a><a class="btn" href="https://wa.me/919335007887" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="mailto:shiva.pal.91111@gmail.com">Email</a></div>
+<footer>© Hardik · Built with Claude</footer>
+</main>
+
+<script>
+// Edit this so the AI agent knows about you.
+const PROFILE = {
+  name: "Hardik",
+  bio: "Hardik is just getting started and has no projects yet. Projects will be added to this site soon.",
+  skills: [],
+  projects: [],
+  contact: "Instagram: hardik24680. WhatsApp: +91 9335007887. Email: shiva.pal.91111@gmail.com. Visitors can also leave a message in the form on this page."
+};
+
+// glow follows mouse
+const glow=document.getElementById('glow');
+addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'});
+// scroll reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// tabs
+const $=id=>document.getElementById(id);
+function tab(n){$('p1').hidden=n!==1;$('p2').hidden=n!==2;$('t1').classList.toggle('on',n===1);$('t2').classList.toggle('on',n===2)}
+$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);
+
+// AI agent chat
+let sample=null,history=[],busy=false;
+claude.use("sample").then(s=>{sample=s}).catch(()=>{});
+function add(cls,text){const d=document.createElement('div');d.className='m '+cls;d.textContent=text;$('log').appendChild(d);$('log').scrollTop=1e9;return d}
+async function ask(){
+  const q=$('q').value.trim();if(!q||busy)return;
+  $('q').value='';add('u',q);
+  if(!sample){add('a','The AI agent is not available right now. Please use “Leave me a message” instead.');return}
+  busy=true;const out=add('a','Thinking...');
+  const prompt="You are the AI agent on "+PROFILE.name+"'s portfolio website. Answer visitors' questions in first person plural or third person about "+PROFILE.name+", in 1-4 short sentences. Use only this profile; if something is not covered, say you don't know and suggest leaving a message.\nProfile: "+JSON.stringify(PROFILE)+"\nConversation so far:\n"+history.map(h=>h.r+": "+h.t).join("\n")+"\nVisitor: "+q+"\nReply:";
+  try{
+    const r=await sample(prompt,{cache:false,onText:({text})=>{out.textContent=text;$('log').scrollTop=1e9}});
+    out.textContent=r.text;history.push({r:"Visitor",t:q},{r:"Agent",t:r.text});history=history.slice(-8);
+  }catch(e){out.textContent=e&&e.code==='rate_limited'?'Too many questions, please try again in a moment.':'Sorry, I could not answer that. Try leaving a message.'}
+  busy=false;
+}
+$('send').onclick=ask;$('q').onkeydown=e=>{if(e.key==='Enter')ask()};
+
+// message box (one thread per visitor, readable by the owner)
+let db=null,uid=null;
+Promise.all([claude.use("db"),claude.use("user")]).then(async([d,u])=>{db=d;if(u)uid=await u.id()}).catch(()=>{});
+$('go').onclick=async()=>{
+  const nm=$('nm').value.trim().slice(0,80),ct=$('ct').value.trim().slice(0,120),ms=$('ms').value.trim().slice(0,1000);
+  if(!ms){$('st').textContent='Please write a message.';return}
+  if(!db||!uid){$('st').textContent='Messaging is not available for you right now.';return}
+  try{
+    const ref=db.collection('messages').doc(uid);
+    let list=[];
+    try{const s=await ref.get();if(s.exists)list=s.data().list||[]}catch(e){}
+    list=list.concat([{name:nm,contact:ct,message:ms,at:Date.now()}]).slice(-20);
+    await ref.set({list});
+    $('st').textContent='Sent. Thank you!';$('ms').value='';
+  }catch(e){$('st').textContent='Could not send. Please try again later.'}
+};
+</script>
+</body>
+</html>
